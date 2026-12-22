@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Harini Suresh Kumar, first-year Computer Science and Engineering student at KPR Institute of Engineering and Technology.">
+  <title>Harini Suresh Kumar | Portfolio</title>
+  <style>
+    :root {
+      --navy:#142a3b; --navy2:#1d3b4c; --teal:#1c7c78;
+      --mint:#e4f1ed; --coral:#d47b62; --paper:#fafaf7;
+      --ink:#20313c; --muted:#667780; --line:#dce5e1; --white:#fff;
+      --shadow:0 16px 45px rgba(20,42,59,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,229,225,.8)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:800;letter-spacing:.02em;color:var(--navy)}
+    .brand span{color:var(--teal)}
+    .navlinks{display:flex;gap:25px;font-size:.9rem;color:var(--muted)}
+    .navlinks a:hover{color:var(--teal)}
+    .hero{background:var(--navy);color:white;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 95px rgba(255,255,255,.02)}
+    .hero-inner{position:relative;z-index:1;padding:105px 0 80px;max-width:760px}
+    .eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--coral);font-weight:800}
+    h1{font-size:clamp(3rem,8vw,5.8rem);line-height:.98;letter-spacing:-.055em;margin:22px 0}
+    .hero p{font-size:1.15rem;max-width:650px;color:#dce8e7}
+    .hero-meta{display:flex;gap:35px;flex-wrap:wrap;margin-top:65px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+    .hero-meta small{display:block;color:#e39b85;text-transform:uppercase;letter-spacing:.13em;font-size:.68rem}
+    .hero-meta strong{font-size:1rem;font-weight:600}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid rgba(255,255,255,.35)}
+    .btn.primary{background:var(--teal);border-color:var(--teal);color:white}
+    .btn:hover{transform:translateY(-2px)}
+    section{padding:82px 0}
+    .section-kicker{color:var(--coral);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;color:var(--navy);margin:12px 0 18px}
+    .intro{max-width:700px;color:var(--muted);font-size:1.04rem}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:start}
+    .info-card{background:var(--mint);border-radius:22px;padding:26px}
+    .info-card h3{margin:0 0 12px;color:var(--navy)}
+    .info-card p{margin:6px 0;color:var(--muted)}
+    .pill-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .pill{border:1px solid #b9d3cb;border-radius:999px;padding:6px 12px;font-size:.85rem;background:rgba(255,255,255,.65)}
+    .education{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .edu-card,.course,.activity,.contact-card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(20,42,59,.035)}
+    .edu-card h3,.course h3,.activity h3{margin:0 0 6px;color:var(--navy);font-size:1rem}
+    .edu-card p,.course p,.activity p{margin:0;color:var(--muted);font-size:.9rem}
+    .grade{display:inline-block;margin-top:12px;color:var(--teal);font-weight:800}
+    .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+    .skill-box{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
+    .skill-box h3{margin:0 0 12px;color:var(--teal);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+    .skill-box p{margin:0;color:var(--muted);font-size:.93rem}
+    .courses{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:30px}
+    .course{display:flex;gap:15px;align-items:flex-start}
+    .date{flex:0 0 82px;color:var(--coral);font-size:.78rem;font-weight:800}
+    .activities{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+    .activity{border-top:4px solid var(--teal)}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .cert{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}
+    .cert:hover{transform:translateY(-4px)}
+    .cert img{width:100%;height:190px;object-fit:contain;background:#f1f3f1;padding:10px;display:block}
+    .cert figcaption{padding:13px 15px;font-weight:700;font-size:.87rem;color:var(--navy)}
+    .note{font-size:.82rem;color:var(--muted);margin-top:18px}
+    .contact{background:var(--navy);color:white}
+    .contact h2{color:white}
+    .contact .intro{color:#dce8e7}
+    .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+    .contact-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none}
+    .contact-card small{display:block;color:#e39b85;font-weight:800;letter-spacing:.12em;font-size:.7rem;margin-bottom:6px}
+    .contact-card a,.contact-card span{overflow-wrap:anywhere;color:white}
+    footer{padding:24px 0;background:#102332;color:#aebfc4;font-size:.82rem}
+    .toplink{float:right;color:#e39b85}
+    @media(max-width:760px){
+      .navlinks{gap:12px;font-size:.78rem}.navlinks a:nth-child(2),.navlinks a:nth-child(4){display:none}
+      .hero-inner{padding:80px 0 55px}.hero-meta{margin-top:40px}
+      .about-grid,.education,.skill-grid,.courses,.activities,.gallery,.contact-grid{grid-template-columns:1fr}
+      section{padding:62px 0}.cert img{height:220px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">HARINI <span>SK.</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#learning">Learning</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Portfolio · KPR Institute of Engineering and Technology</div>
+      <h1>Harini<br>Suresh Kumar</h1>
+      <p>First-year B.E. Computer Science and Engineering student, building a foundation in programming, cloud, networking, and creative problem-solving.</p>
+      <div class="actions">
+        <a class="btn primary" href="#certificates">Explore my work</a>
+        <a class="btn" href="https://www.linkedin.com/in/harini-suresh-kumar-81992b436" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/harinisuresh24" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+      <div class="hero-meta">
+        <div><small>Focus</small><strong>Computer Science</strong></div>
+        <div><small>Based in</small><strong>Coimbatore, India</strong></div>
+        <div><small>Currently</small><strong>Learning by doing</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="section-kicker">01 / About</div>
+        <h2>Curious about how technology works — and how to build with it.</h2>
+        <p class="intro">I’m Harini Suresh Kumar, a first-year Computer Science and Engineering student at KPR Institute of Engineering and Technology. I’m developing my technical foundation through beginner-level programming, self-paced courses, workshops, and hands-on college activities.</p>
+        <p class="intro">I enjoy exploring new tools, learning through practice, and collaborating on ideas that connect technology with real-world needs.</p>
+      </div>
+      <aside class="info-card">
+        <h3>At a glance</h3>
+        <p><strong>Degree:</strong> B.E. Computer Science Engineering</p>
+        <p><strong>College:</strong> KPR Institute of Engineering and Technology</p>
+        <p><strong>Duration:</strong> 2026–2030</p>
+        <p><strong>Languages:</strong> Tamil · English</p>
+        <div class="pill-list"><span class="pill">Technology</span><span class="pill">Innovation</span><span class="pill">Teamwork</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="education" style="background:#f0f5f2">
+    <div class="wrap">
+      <div class="section-kicker">02 / Education</div><h2>My academic journey.</h2>
+      <div class="education">
+        <article class="edu-card"><h3>B.E. Computer Science Engineering</h3><p>KPR Institute of Engineering and Technology · First Year</p><span class="grade">2026–2030</span></article>
+        <article class="edu-card"><h3>Class XII</h3><p>Indian School Salalah, Oman</p><span class="grade">454 / 600 · 90.8%</span></article>
+        <article class="edu-card"><h3>Class X</h3><p>Indian School Salalah, Oman</p><span class="grade">468 / 500 · 93.6%</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-kicker">03 / Skills & Interests</div><h2>What I’m exploring.</h2>
+      <div class="skill-grid">
+        <article class="skill-box"><h3>Technical skills</h3><p>C programming (basics) · Python (basics) · MATLAB · Simulink · Cisco Packet Tracer · Basic HTML & CSS · MS Office · Google Workspace · Canva</p></article>
+        <article class="skill-box"><h3>Strengths</h3><p>Problem-solving · Teamwork · Communication · Creativity · Adaptability · Quick learning · Time management</p></article>
+        <article class="skill-box"><h3>Areas of interest</h3><p>Artificial Intelligence · Software development · Networking · UI/UX design · Creative designing</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning" style="background:#f0f5f2">
+    <div class="wrap">
+      <div class="section-kicker">04 / Learning & Experience</div><h2>Learning by doing.</h2>
+      <p class="intro">Selected courses, workshops, and activities completed during my first year.</p>
+      <div class="courses">
+        <article class="course"><div class="date">22 Dec<br>2026</div><div><h3>Digital Entrepreneurship Essentials</h3><p>Swadeshi Jagrān Manch Tamil Nadu · Qualified in the online assessment (14/20; 70%).</p></div></article>
+        <article class="course"><div class="date">20 Dec<br>2026</div><div><h3>Machine Learning Onramp</h3><p>MathWorks · Completed the 2-hour self-paced course.</p></div></article>
+        <article class="course"><div class="date">19 Dec<br>2026</div><div><h3>AWS Cloud Practitioner Essentials</h3><p>AWS Training & Certification · Course completion.</p></div></article>
+        <article class="course"><div class="date">28 Nov<br>2026</div><div><h3>AI|E Workshop</h3><p>EC-Council · Participated in the webinar session.</p></div></article>
+        <article class="course"><div class="date">25 Nov<br>2026</div><div><h3>Exploring Networking with Cisco Packet Tracer</h3><p>Cisco Networking Academy · Course completion.</p></div></article>
+        <article class="course"><div class="date">25 Nov<br>2026</div><div><h3>Getting Started with Cisco Packet Tracer</h3><p>Cisco Networking Academy · Course completion.</p></div></article>
+        <article class="course"><div class="date">20 Nov<br>2026</div><div><h3>Simulink Onramp</h3><p>MathWorks · Completed the 2-hour self-paced course.</p></div></article>
+        <article class="course"><div class="date">16 Nov<br>2026</div><div><h3>MATLAB Onramp</h3><p>MathWorks · Completed the 2-hour self-paced course.</p></div></article>
+        <article class="course"><div class="date">10 Oct<br>2026</div><div><h3>Hands-Only CPR Participation</h3><p>American Heart Association · Participation certificate, not a credentialing course.</p></div></article>
+      </div>
+      <div class="activities">
+        <article class="activity"><h3>FUSION 2026 – 24-Hours Hardware Hackathon</h3><p>Participated in the team hackathon on Theme 4 – Renewable Energy and Power, organized by the Department of First Year Engineering, KPR Institute of Engineering and Technology (04–05 December 2026).</p></article>
+        <article class="activity"><h3>Rural Outreach and Community Empowerment – NSS</h3><p>Participated in the NSS Cell activity as part of the First-Year Orientation Programme (19 August–08 September 2026).</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <div class="section-kicker">05 / Certificate Gallery</div><h2>Proof of the work.</h2>
+      <p class="intro">A visual collection of the certificates and participation records included in this portfolio. Select a certificate to view it larger.</p>
+      <div class="gallery" id="gallery">
+        <figure class="cert"><a href="assets/certificate-1.jpg" target="_blank"><img src="assets/certificate-1.jpg" alt="AWS Cloud Practitioner Essentials certificate"></a><figcaption>AWS Cloud Practitioner Essentials</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-2.jpg" target="_blank"><img src="assets/certificate-2.jpg" alt="EC-Council AI E workshop certificate"></a><figcaption>EC-Council AI|E Workshop</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-3.jpg" target="_blank"><img src="assets/certificate-3.jpg" alt="Cisco Exploring Networking certificate"></a><figcaption>Cisco: Exploring Networking</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-4.jpg" target="_blank"><img src="assets/certificate-4.jpg" alt="Cisco Getting Started certificate"></a><figcaption>Cisco: Getting Started</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-5.jpg" target="_blank"><img src="assets/certificate-5.jpg" alt="FUSION 2026 hackathon participation certificate"></a><figcaption>FUSION 2026 Hackathon</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-6.jpg" target="_blank"><img src="assets/certificate-6.jpg" alt="NSS Rural Outreach certificate"></a><figcaption>NSS Rural Outreach</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-8.jpg" target="_blank"><img src="assets/certificate-8.jpg" alt="Hands-Only CPR participation certificate"></a><figcaption>Hands-Only CPR Participation</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-9.jpg" target="_blank"><img src="assets/certificate-9.jpg" alt="Machine Learning Onramp certificate"></a><figcaption>Machine Learning Onramp</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-10.jpg" target="_blank"><img src="assets/certificate-10.jpg" alt="MATLAB Onramp certificate"></a><figcaption>MATLAB Onramp</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-11.jpg" target="_blank"><img src="assets/certificate-11.jpg" alt="Simulink Onramp certificate"></a><figcaption>Simulink Onramp</figcaption></figure>
+        <figure class="cert"><a href="assets/certificate-12.jpg" target="_blank"><img src="assets/certificate-12.jpg" alt="Digital Entrepreneurship Essentials certificate"></a><figcaption>Digital Entrepreneurship Essentials</figcaption></figure>
+      </div>
+      <p class="note">The Hands-Only CPR document is a participation certificate and is not a certification credential.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-kicker">06 / Contact</div><h2>Let’s connect.</h2>
+      <p class="intro">I’m interested in student projects, technical events, and opportunities to keep learning through practical experience.</p>
+      <div class="contact-grid">
+        <div class="contact-card"><small>EMAIL</small><a href="mailto:harinis2408@gmail.com">harinis2408@gmail.com</a></div>
+        <div class="contact-card"><small>PHONE</small><a href="tel:+917305962202">+91 7305962202</a></div>
+        <div class="contact-card"><small>LINKEDIN</small><a href="https://www.linkedin.com/in/harini-suresh-kumar-81992b436" target="_blank" rel="noreferrer">linkedin.com/in/harini-suresh-kumar-81992b436 ↗</a></div>
+        <div class="contact-card"><small>GITHUB</small><a href="https://github.com/harinisuresh24" target="_blank" rel="noreferrer">github.com/harinisuresh24 ↗</a></div>
+        <div class="contact-card"><small>LOCATION</small><span>Coimbatore, India</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Harini Suresh Kumar · KPRIET <a class="toplink" href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
